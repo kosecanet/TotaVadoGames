@@ -116,10 +116,10 @@ def('crash','Crash it','🚙','#c5604e',()=>{
       moveDiscs(cars,dt,.35);for(const k of cars)bounceBox(k,0,0,W,H,.6);
       const[a,b]=cars,dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);
       if(d<a.r+b.r&&cool<=0){const nx=dx/d,ny=dy/d,ia=a.vx*nx+a.vy*ny,ib=-(b.vx*nx+b.vy*ny);const atk=ia>ib?0:1,sp=Math.max(ia,ib);
-        if(sp>220){const vic=1-atk;hp[vic]--;cool=.6;boom={x:(a.x+b.x)/2,y:(a.y+b.y)/2,t:.5};beep(120,.3,'sawtooth',.1);buzz(120);if(hp[vic]<=0)later(()=>endRound(atk,'¡Coche destrozado!'),600);}}
+        if(sp>220){const vic=1-atk;hp[vic]--;cool=.6;boom={x:(a.x+b.x)/2,y:(a.y+b.y)/2,t:.5};spark(boom.x,boom.y,'#ffb347',16,320);shake(6);beep(120,.3,'sawtooth',.1);buzz(120);if(hp[vic]<=0)later(()=>endRound(atk,'¡Coche destrozado!'),600);}}
       collideAll(cars,.9);},
     draw(){ctx.fillStyle='#55565c';ctx.fillRect(0,0,W,H);ctx.strokeStyle='#f4c430';ctx.lineWidth=8;ctx.setLineDash([20,16]);ctx.strokeRect(10,10,W-20,H-20);ctx.setLineDash([]);
-      cars.forEach((k,p)=>{ctx.save();ctx.translate(k.x,k.y);ctx.rotate(k.a);ctx.fillStyle='#111';ctx.fillRect(-20,-22,12,44);ctx.fillRect(10,-22,12,44);ctx.fillStyle=COL[p];rrect(-28,-17,56,34,10);ctx.fill();ctx.fillStyle='rgba(255,255,255,.6)';rrect(4,-12,14,24,4);ctx.fill();ctx.restore();});
+      cars.forEach((k,p)=>carTop(k.x,k.y,k.a,COL[p],1));
       if(boom&&boom.t>0)E('💥',boom.x,boom.y,60);J.draw();for(let p=0;p<2;p++)inHalf(p,()=>hearts(hp[p],30,H-30,22));}
   };
 },{help:'Embiste al otro coche de frente'});

@@ -173,7 +173,7 @@ def('snake','Serpientes','🐍','#5b4370',()=>{
     },
     draw(){
       ctx.fillStyle='#0b1020';ctx.fillRect(0,0,W,H);ctx.drawImage(trail,0,0,W,H);
-      S.forEach((k,p)=>{circle(k.x,k.y,TH*.9,k.gap>0?'#fde047':'#fff');if(k.dead){ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.beginPath();ctx.arc(k.x,k.y,16,0,Math.PI*2);ctx.stroke();}});
+      S.forEach((k,p)=>{ctx.save();ctx.shadowColor=COL[p];ctx.shadowBlur=18;circle(k.x,k.y,TH*1.25,k.gap>0?'#fde047':'#fff');ctx.restore();circle(k.x+Math.cos(k.a)*2,k.y+Math.sin(k.a)*2,2.2,COL[p]);if(k.dead){ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.beginPath();ctx.arc(k.x,k.y,16,0,Math.PI*2);ctx.stroke();}});
       for(let p=0;p<2;p++)inHalf(p,()=>{ctx.fillStyle=DARK[p];ctx.fillRect(0,H-ch,W,ch);ctx.strokeStyle=COL[p];ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(W/2,H-ch+10);ctx.lineTo(W/2,H-10);ctx.moveTo(0,H-ch);ctx.lineTo(W,H-ch);ctx.stroke();
         T('◀ GIRA',W*.25,H-ch/2,26,COL[p]);T('GIRA ▶',W*.75,H-ch/2,26,COL[p]);});
     }

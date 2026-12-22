@@ -53,6 +53,23 @@ button.alt{background:#64809a;box-shadow:0 4px 0 #4a6178}
 .tg:after{content:'';position:absolute;top:4px;left:4px;width:28px;height:28px;border-radius:50%;background:#fff;transition:left .15s}
 .tg.on{background:#43a95b}.tg.on:after{left:32px}
 .ver{font-size:13px;opacity:.5;font-family:system-ui}
+
+#fxcv{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:12}
+#grid{background:linear-gradient(180deg,#e4f0fb,#d3e6f7)}
+.tile{background:linear-gradient(165deg,color-mix(in srgb,var(--c) 82%,#fff) 0%,var(--c) 55%,color-mix(in srgb,var(--c) 82%,#000) 100%);box-shadow:0 7px 0 rgba(30,40,60,.18),inset 0 -10px 0 rgba(0,0,0,.12),inset 0 3px 0 rgba(255,255,255,.35);animation:pop .35s cubic-bezier(.2,1.4,.4,1) backwards}
+.tile::after{content:'';position:absolute;left:0;right:0;top:0;height:38%;background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0));pointer-events:none}
+.tile .ic{filter:drop-shadow(0 7px 4px rgba(0,0,0,.3))}
+@keyframes pop{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
+#brand{background:linear-gradient(180deg,#5d4a6e,#43344f)}
+#topbar{background:linear-gradient(180deg,#e1effc,#d1e5f6)}
+#tourBtn{background:linear-gradient(180deg,#55c06d,#3a9a52);text-shadow:0 2px 0 rgba(0,0,0,.25)}
+#tourBtn:active{transform:translateY(3px);box-shadow:0 2px 0 #2f7d41}
+button:active{transform:translateY(2px)}
+.ov{backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);background:rgba(12,18,40,.66)}
+.res{animation:resp .5s cubic-bezier(.2,1.5,.4,1) backwards;font-size:44px}
+@keyframes resp{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+.btns button{box-shadow:0 5px 0 #2f7d41,0 8px 14px rgba(0,0,0,.25);padding:14px 24px}
+.btns button.alt{box-shadow:0 5px 0 #4a6178,0 8px 14px rgba(0,0,0,.25)}
 </style>
 </head>
 <body>
@@ -81,6 +98,7 @@ button.alt{background:#64809a;box-shadow:0 4px 0 #4a6178}
 
 <div class="ov" id="over"><div class="half top" id="ovTop"></div><div class="half" id="ovBot"></div></div>
 
+<canvas id="fxcv"></canvas>
 <div class="ov dlg" id="conf"><div class="box">¿Salir al menú?<div class="btns"><button id="confYes">Sí</button><button class="alt" id="confNo">No</button></div></div></div>
 
 <div class="ov dlg" id="sets"><div class="box">

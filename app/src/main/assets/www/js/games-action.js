@@ -53,11 +53,11 @@ def('stars','Recogestrellas','🚀','#2a2448',()=>{
     down:(i,x,y)=>J.down(i,x,y),move:(i,x,y)=>J.move(i,x,y),up:i=>J.up(i),
     update(dt){for(let p=0;p<2;p++){const v=J.vec(p),k=s[p];k.vx+=v.x*900*dt;k.vy+=v.y*900*dt;}
       moveDiscs(s,dt,.3);for(const k of s){bounceBox(k,0,0,W,H,.6);if(Math.hypot(k.vx,k.vy)>20)k.ang=Math.atan2(k.vy,k.vx);}collideAll(s,.9);
-      for(let i=st.length-1;i>=0;i--){const q=st[i];q.a+=dt*2;for(let p=0;p<2;p++)if(Math.hypot(q.x-s[p].x,q.y-s[p].y)<R+16){st.splice(i,1);sc[p]++;beep(900+sc[p]*30,.06,'sine',.1);addStar();
+      for(let i=st.length-1;i>=0;i--){const q=st[i];q.a+=dt*2;for(let p=0;p<2;p++)if(Math.hypot(q.x-s[p].x,q.y-s[p].y)<R+16){spark(q.x,q.y,'#ffd54a',12,240);st.splice(i,1);sc[p]++;beep(900+sc[p]*30,.06,'sine',.1);addStar();
         if(sc[p]>=PTS)later(()=>endRound(p,`${sc[0]} – ${sc[1]}`),200);break;}}},
     draw(){ctx.fillStyle='#16132b';ctx.fillRect(0,0,W,H);for(let i=0;i<50;i++)circle((i*97)%W,(i*233)%H,1.5,'rgba(255,255,255,.35)');
-      for(const q of st)E('⭐',q.x,q.y,30,Math.sin(q.a)*.3);
-      s.forEach((k,p)=>{ctx.save();ctx.translate(k.x,k.y);ctx.rotate(k.ang);ctx.fillStyle=COL[p];ctx.beginPath();ctx.moveTo(R*1.3,0);ctx.lineTo(-R*.8,R*.85);ctx.lineTo(-R*.35,0);ctx.lineTo(-R*.8,-R*.85);ctx.closePath();ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2.5;ctx.stroke();ctx.restore();});
+      for(const q of st){ctx.save();ctx.shadowColor='#ffd54a';ctx.shadowBlur=18+Math.sin(q.a*2)*6;E('⭐',q.x,q.y,32+Math.sin(q.a*2)*3,Math.sin(q.a)*.3);ctx.restore();}
+      s.forEach((k,p)=>{ctx.save();ctx.translate(k.x,k.y);ctx.rotate(k.ang);const sp=Math.min(1,Math.hypot(k.vx,k.vy)/300);ctx.fillStyle='rgba(255,170,60,.9)';ctx.beginPath();ctx.moveTo(-R*.4,0);ctx.lineTo(-R*(.9+sp*1.1)-Math.random()*6,0);ctx.lineTo(-R*.4,R*.3);ctx.lineTo(-R*.4,-R*.3);ctx.fill();ctx.shadowColor=COL[p];ctx.shadowBlur=14;ctx.fillStyle=COL[p];ctx.beginPath();ctx.moveTo(R*1.3,0);ctx.lineTo(-R*.8,R*.85);ctx.lineTo(-R*.35,0);ctx.lineTo(-R*.8,-R*.85);ctx.closePath();ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2.5;ctx.stroke();ctx.restore();});
       J.draw();scoreSide(sc);for(let p=0;p<2;p++)if(!J.j[p])TP(p,'Arrastra para pilotar · 10 estrellas',H-26,16,'rgba(255,255,255,.6)');}
   };
 },{help:'Recoge 10 estrellas'});
