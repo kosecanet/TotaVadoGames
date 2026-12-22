@@ -51,6 +51,7 @@ const LVL={tug:1,fast:1,mole:1,hippo:1,paint:1,stars:1,sumo:1,hockey:1,turtle:1,
   chess:3,backgammon:3,yazy:3,triple:3,uttt:3,sudoku:3,solitaire:3,numbers:3,slide:3};
 const lvlOf=g=>LVL[g.id]||2;
 let AGE=load('tv_age',3);
+window.tvAge=()=>AGE;
 window.ageOK=g=>lvlOf(g)<=AGE;
 function renderGrid(){const list=GAMES.filter(ageOK);
   $('#grid').innerHTML=list.map(g=>`<div class="tile" data-id="${g.id}" style="--c:${g.color};--b:${shade(g.color,-.45)}"><div class="band"></div><div class="ic">${g.emoji}</div>${g.solo?'<div class="solo">1J</div>':''}${NEW.has(g.id)?'<div class="new">¡NUEVO!</div>':''}<div class="t">${g.name}</div></div>`).join('');
@@ -88,4 +89,4 @@ window.tvUpdate=function(u){updState=u;const box=$('#upd'),b=$('#updBtn');box.st
   else if(u.state=='ready'){$('#updTxt').textContent=`✅ Versión 1.0.${u.v} lista`;b.textContent='Instalar';b.style.display='';}};
 $('#updBtn').addEventListener('click',()=>{if(!window.TVNative||!updState)return;if(updState.state=='available')TVNative.download();else if(updState.state=='ready')TVNative.install();});
 refreshScores();resize();
-if(document.fonts&&document.fonts.load)document.fonts.load('20px Lilita');
+if(document.fonts&&document.fonts.load)document.fonts.load('20px Lilita').then(sprClear);
